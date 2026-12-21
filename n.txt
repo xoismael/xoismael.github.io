@@ -1,0 +1,17 @@
+(() => {
+  const iframe = document.createElement('iframe');
+  iframe.style.display = 'none';
+  document.body.appendChild(iframe);
+
+  const customProps = Object.fromEntries(
+    Object.getOwnPropertyNames(window)
+      .filter((prop) => !iframe.contentWindow.hasOwnProperty(prop))
+      .sort()
+      .map((prop) => [prop, window[prop]])
+  );
+
+  iframe.remove();
+  console.log(customProps);
+})();
+
+
