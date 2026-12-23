@@ -17,6 +17,17 @@
    1. Suppress the host page, even when the root is nested inside <body>
    -------------------------------------------------------------------------- */
 
+html:not(:has(#slot-override)) {
+  background: #0b3f3a !important;
+  overflow: hidden !important;
+}
+
+html:not(:has(#slot-override)) body {
+  visibility: hidden !important;
+  background: #0b3f3a !important;
+  overflow: hidden !important;
+}
+
 /* Every ancestor of the injected root: undo anything that could hide it,
    clip it, or turn it into the containing block for the fixed-position
    takeover layer. */
@@ -168,6 +179,7 @@ body:has(#slot-override) *:has(#slot-override) > :not(#slot-override):not(:has(#
 #slot-override .slot-shell {
   position: relative;
   isolation: isolate;
+  visibility: visible;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
